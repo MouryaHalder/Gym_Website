@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Inter", sans-serif;
+  background: #0a0a0a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #0a0a0a; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  left: 0;
+  height: 1px;
+  background: #ff4d00;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms ease;
+}
+.nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.76);
+}
+
+.hero-grid {
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to right, black, transparent 80%);
+}
+
+.hero-enter { animation: hero-in 900ms cubic-bezier(.2,.75,.25,1) both; }
+.hero-delay-1 { animation-delay: 120ms; }
+.hero-delay-2 { animation-delay: 240ms; }
+
+.premium-card {
+  background-image: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+}
+
+.consultation-select {
+  color-scheme: dark;
+}
+
+.consultation-select option {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.consultation-select option:disabled {
+  color: #8f8f8f;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 780ms cubic-bezier(.2,.75,.25,1), transform 780ms cubic-bezier(.2,.75,.25,1);
+}
+
+.reveal-left { transform: translateX(-34px); }
+.reveal-right { transform: translateX(34px); }
+.reveal.is-visible { opacity: 1; transform: translate3d(0,0,0); }
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  .text-outline { -webkit-text-stroke-width: .75px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
